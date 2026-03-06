@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %}关于我{% endblock %}
+{% block main %}
+    <div class="fade-in">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="display-4 font-weight-bold">关于我</h1>
+            {% if user.is_authenticated %}
+                <a href="{% url 'blog:edit_profile' %}" class="btn btn-primary rounded-pill shadow-sm">
+                    编辑资料
+                </a>
+            {% endif %}
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card shadow-sm rounded-lg overflow-hidden">
+                    <img src="{% static profile.avatar %}" alt="个人头像" class="card-img-top w-100 h-64 object-cover">
+                    <div class="card-body text-center">
+                        <h2 class="h4 font-weight-bold">{{ profile.name }}</h2>
+                        <p class="text-muted">热爱技术，分享知识</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-8">
+                <div class="card shadow-sm rounded-lg p-4">
+                    <h3 class="h5 font-weight-bold mb-3">个人简介</h3>
+                    <p class="mb-4">
+                        {{ profile.bio }}
+                    </p>
+                    
+                    <h3 class="h5 font-weight-bold mb-3">技术栈</h3>
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        {% for tech in tech_stack %}
+                            <span class="badge bg-primary">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    
+                    <h3 class="h5 font-weight-bold mb-3">联系我</h3>
+                    <p class="mb-2">
+                        <strong>邮箱：</strong> {{ profile.email }}
+                    </p>
+                    <p class="mb-2">
+                        <strong>GitHub：</strong> <a href="{{ profile.github }}" class="text-primary">{{ profile.github }}</a>
+                    </p>
+                    <p>
+                        <strong>微信：</strong> {{ profile.wechat }}
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-6 card shadow-sm rounded-lg p-4">
+            <h3 class="h5 font-weight-bold mb-3">博客统计</h3>
+            <div class="row">
+                <div class="col-md-4 text-center">
+                    <div class="display-4 font-weight-bold text-primary">{{ blog_count }}</div>
+                    <div class="text-muted">发布文章</div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="display-4 font-weight-bold text-secondary">{{ total_views }}</div>
+                    <div class="text-muted">总阅读量</div>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="display-4 font-weight-bold text-success">{{ comment_count }}</div>
+                    <div class="text-muted">总评论数</div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

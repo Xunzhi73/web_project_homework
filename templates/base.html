@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{% endblock %}-语与青空</title>
+    <link rel="stylesheet" href="{% static 'bootstrap5/bootstrap.min.css' %}">
+    <script src="{% static 'bootstrap5/popper.min.js' %}"></script>
+    <script src="{% static 'bootstrap5/bootstrap.min.js' %}"></script>
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+<header class="bg-white shadow-sm mb-4">
+    <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-between py-3">
+            <a href="/" class="d-flex align-items-center text-decoration-none">
+                <img src="{% static 'image/logoo.jpg' %}" alt="语与青空" height="40" width="120" class="rounded">
+                <span class="ms-3 h5 font-weight-bold text-dark">语与青空</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <ul class="nav d-none d-lg-flex me-5">
+                    <li class="nav-item">
+                        <a href="/" class="nav-link text-dark hover:text-primary transition-all">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'blog:pub_blog' %}" class="nav-link text-dark hover:text-primary transition-all">发布博客</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{% url 'blog:about' %}" class="nav-link text-dark hover:text-primary transition-all">关于我</a>
+                    </li>
+                </ul>
+                <form class="d-flex me-3" role="search" action="{% url 'blog:search' %}" method="GET">
+                    <div class="input-group">
+                        <input type="search" name="q" class="form-control rounded-pill border-0 shadow-sm" placeholder="搜索博客..." aria-label="Search">
+                        <button class="btn btn-primary rounded-pill ms-2 shadow-sm" type="submit">
+                            搜索
+                        </button>
+                    </div>
+                </form>
+                {% if user.is_authenticated %}
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" 
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            <img src="{% static 'image/xiang.jpg' %}" alt="用户头像" width="36" height="36" class="rounded-circle border-2 border-primary">
+                            <span class="ms-2 text-dark d-none d-md-inline">{% firstof user.username '用户' %}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg rounded-lg">
+                            <li><a class="dropdown-item" href="{% url 'zlauth:logout' %}">退出登录</a></li>
+                        </ul>
+                    </div>
+                {% else %}
+                    <div class="d-flex">
+                        <a href="{% url 'zlauth:login' %}" type="button" class="btn btn-outline-primary rounded-pill me-2 shadow-sm">登录</a>
+                        <a href="{% url 'zlauth:register' %}" type="button" class="btn btn-primary rounded-pill shadow-sm">注册</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</header>
+<main class="container bg-white p-3 rounded">
+{% block main %}{% endblock %}
+</main>
+</body>
+</html>

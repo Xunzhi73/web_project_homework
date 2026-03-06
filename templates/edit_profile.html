@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}编辑个人资料{% endblock %}
+{% block main %}
+    <div class="fade-in">
+        <h1 class="display-4 font-weight-bold mb-4">编辑个人资料</h1>
+        
+        <div class="card shadow-sm rounded-lg p-6">
+            <form method="POST" action="{% url 'blog:edit_profile' %}">
+                {% csrf_token %}
+                
+                <div class="mb-4">
+                    <label class="form-label font-weight-bold">{{ form.name.label }}</label>
+                    <input type="text" class="form-control" name="name" value="{{ form.name.value }}" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label font-weight-bold">{{ form.bio.label }}</label>
+                    <textarea class="form-control" rows="4" name="bio" required>{{ form.bio.value }}</textarea>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label font-weight-bold">{{ form.avatar.label }}</label>
+                    <input type="text" class="form-control" name="avatar" value="{{ form.avatar.value }}" required>
+                    <small class="text-muted">请输入相对路径，如：image/avatar.jpg</small>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label font-weight-bold">{{ form.email.label }}</label>
+                    <input type="email" class="form-control" name="email" value="{{ form.email.value }}" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label font-weight-bold">{{ form.github.label }}</label>
+                    <input type="url" class="form-control" name="github" value="{{ form.github.value }}" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label font-weight-bold">{{ form.wechat.label }}</label>
+                    <input type="text" class="form-control" name="wechat" value="{{ form.wechat.value }}" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="form-label font-weight-bold">{{ form.tech_stack.label }}</label>
+                    <input type="text" class="form-control" name="tech_stack" value="{{ form.tech_stack.value }}" placeholder="用逗号分隔，如：Python,Django,HTML/CSS" required>
+                </div>
+                
+                <div class="text-end">
+                    <a href="{% url 'blog:about' %}" class="btn btn-outline-secondary me-2">取消</a>
+                    <button type="submit" class="btn btn-primary">保存修改</button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
